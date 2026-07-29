@@ -1,0 +1,234 @@
+/* ===========================
+   Général
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#ece5dd;
+    height:100vh;
+}
+
+/* ===========================
+   Conteneur principal
+=========================== */
+
+.chat-container{
+    display:flex;
+    width:100%;
+    height:100vh;
+}
+
+/* ===========================
+   Barre latérale
+=========================== */
+
+.sidebar{
+    width:280px;
+    background:#202c33;
+    color:white;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar h2{
+    padding:20px;
+    text-align:center;
+    border-bottom:1px solid #2d3b43;
+}
+
+#users{
+    list-style:none;
+    overflow-y:auto;
+    flex:1;
+}
+
+#users li{
+    padding:18px;
+    cursor:pointer;
+    border-bottom:1px solid #2d3b43;
+    transition:.2s;
+}
+
+#users li:hover{
+    background:#2a3942;
+}
+
+#users li.active{
+    background:#005c4b;
+    color:white;
+    font-weight:bold;
+}
+
+/* ===========================
+   Zone de chat
+=========================== */
+
+.chat{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:#efeae2;
+}
+
+/* ===========================
+   En-tête
+=========================== */
+
+.chat-header{
+    background:#202c33;
+    color:white;
+    padding:15px 20px;
+    border-bottom:1px solid #2d3b43;
+}
+
+.chat-header h1{
+    font-size:24px;
+}
+
+#selected-user{
+    margin-top:5px;
+    color:#cfd8dc;
+}
+
+/* ===========================
+   Messages
+=========================== */
+
+#messages{
+    flex:1;
+    overflow-y:auto;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* ===========================
+   Bulles
+=========================== */
+
+.message{
+    max-width:70%;
+    padding:12px 15px;
+    border-radius:12px;
+    word-wrap:break-word;
+    box-shadow:0 2px 5px rgba(0,0,0,.15);
+    animation:fade .2s ease;
+}
+
+.message.me{
+    align-self:flex-end;
+    background:#d9fdd3;
+}
+
+.message.other{
+    align-self:flex-start;
+    background:white;
+}
+
+.message strong{
+    display:block;
+    margin-bottom:5px;
+    color:#075e54;
+}
+
+/* ===========================
+   Formulaire
+=========================== */
+
+form{
+    display:flex;
+    padding:15px;
+    background:#f0f2f5;
+    border-top:1px solid #ccc;
+}
+
+#input{
+    flex:1;
+    padding:12px;
+    border:1px solid #bbb;
+    border-radius:25px;
+    outline:none;
+    font-size:16px;
+}
+
+#input:focus{
+    border-color:#25d366;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:#25d366;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    background:#128c7e;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#999;
+    border-radius:5px;
+}
+
+::-webkit-scrollbar-track{
+    background:#ddd;
+}
+
+/* ===========================
+   Animation
+=========================== */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:200px;
+    }
+
+    .chat-header h1{
+        font-size:20px;
+    }
+
+    .message{
+        max-width:90%;
+    }
+
+}

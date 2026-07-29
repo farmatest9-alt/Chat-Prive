@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Privé</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div class="chat-container">
+
+    <!-- Barre latérale -->
+    <aside class="sidebar">
+        <h2>👥 Utilisateurs</h2>
+        <ul id="users"></ul>
+    </aside>
+
+    <!-- Zone de discussion -->
+    <main class="chat">
+
+        <header class="chat-header">
+            <h1>💬 Chat Privé</h1>
+            <p id="selected-user">Sélectionnez un utilisateur</p>
+        </header>
+
+        <!-- Messages -->
+        <div id="messages"></div>
+
+        <!-- Formulaire -->
+        <form id="form">
+
+            <input
+                id="input"
+                type="text"
+                autocomplete="off"
+                placeholder="Écrire un message..."
+                required
+            />
+
+            <button type="submit">
+                Envoyer
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
+
+<!-- Ton script -->
+<script src="script.js"></script>
+
+</body>
+</html>
